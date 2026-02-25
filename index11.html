@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>THE MALT HOUSE - 파트타이머 신청서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,sans-serif;background:#111;color:#fff;min-height:100vh;-webkit-tap-highlight-color:transparent}
+.container{max-width:480px;margin:0 auto;padding:16px 14px 40px}
+.header{text-align:center;padding:28px 0 20px}
+.header-brand{font-size:9px;letter-spacing:3px;color:#C8A96E;font-weight:700;margin-bottom:6px}
+.header-title{font-size:22px;font-weight:900;color:#fff;margin-bottom:2px}
+.header-sub{font-size:13px;color:#777}
+.card{background:#1e1e1e;border-radius:16px;padding:18px;margin-bottom:12px}
+.card-label{font-size:12px;font-weight:700;color:#C8A96E;margin-bottom:10px}
+.name-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.name-btn{padding:10px 4px;border-radius:10px;border:2px solid transparent;background:#2a2a2a;color:#aaa;font-weight:500;font-size:13px;cursor:pointer;transition:all .15s;font-family:inherit}
+.name-btn.active{border-color:#C8A96E;background:rgba(200,169,110,.12);color:#C8A96E;font-weight:800}
+.date-input{width:100%;padding:10px 14px;border-radius:10px;border:1px solid #333;background:#2a2a2a;color:#fff;font-size:14px;font-weight:600;font-family:inherit}
+.btn-primary{width:100%;padding:15px;border-radius:12px;border:none;background:#C8A96E;color:#111;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;transition:all .15s;box-shadow:0 4px 16px rgba(200,169,110,.25)}
+.btn-primary:disabled{background:#333;color:#555;box-shadow:none;cursor:default}
+.legend{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-bottom:14px}
+.legend-chip{display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:6px;font-size:10px;font-weight:700}
+.day-card{background:#1e1e1e;border-radius:14px;padding:14px;margin-bottom:10px;border-left:4px solid #fff}
+.day-card.sat{border-left-color:#3B82F6}.day-card.sun,.day-card.holiday{border-left-color:#DC2626}
+.day-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.day-name{font-size:18px;font-weight:900}.day-name.sat{color:#3B82F6}.day-name.sun,.day-name.holiday{color:#DC2626}
+.day-date{font-size:13px;color:#777;margin-left:8px}
+.day-badge{font-size:9px;background:rgba(220,38,38,.15);color:#DC2626;padding:2px 6px;border-radius:4px;font-weight:700;margin-left:6px}
+.day-count{font-size:10px;color:#C8A96E;font-weight:700}
+.shift-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.shift-btn{padding:8px 4px;border-radius:8px;border:2px solid #2a2a2a;background:#2a2a2a;color:#777;font-weight:500;font-size:11px;cursor:pointer;transition:all .12s;text-align:center;line-height:1.3;font-family:inherit}
+.shift-btn .emoji{font-size:15px;margin-bottom:2px}.shift-btn .time{font-size:9px;opacity:.7}
+.shift-btn.active{font-weight:800}.shift-btn.disabled{opacity:.3;cursor:default}
+.memo-input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #333;background:#2a2a2a;color:#fff;font-size:13px;resize:vertical;font-family:inherit;min-height:50px}
+.result-icon{font-size:48px;margin-bottom:12px}
+.result-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid #2a2a2a}
+.result-chips{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
+.result-chip{padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700}
+.result-memo{margin-top:12px;padding:8px 12px;background:#2a2a2a;border-radius:8px;font-size:12px;color:#ccc}
+.btn-copy{width:100%;padding:15px;border-radius:12px;border:none;background:linear-gradient(135deg,#C8A96E,#A8884E);color:#111;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 4px 16px rgba(200,169,110,.25);transition:all .2s;margin-bottom:10px}
+.btn-copy.copied{background:#16A34A;color:#fff}
+.preview-box{background:#1a1a1a;border-radius:10px;padding:12px 14px;margin-bottom:14px}
+.preview-label{font-size:10px;color:#555;margin-bottom:6px}
+.preview-text{font-size:11px;color:#999;white-space:pre-wrap;line-height:1.6}
+.btn-reset{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:transparent;color:#777;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;margin-bottom:32px}
+.back-btn{background:none;border:none;color:#777;font-size:13px;cursor:pointer;padding:4px 8px;font-family:inherit}
+.overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:999}
+.overlay-box{background:#1e1e1e;border-radius:16px;padding:32px 28px;text-align:center;max-width:300px;width:90%}
+.spinner{width:36px;height:36px;border:3px solid #333;border-top-color:#C8A96E;border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 16px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sheet-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:8px;font-size:12px;font-weight:700;margin-bottom:16px}
+.page{animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<div class="container" id="app"></div>
+<script>
+// ══════════════════════════════════════
+// ★ 구글 스프레드시트 웹앱 URL
+// ══════════════════════════════════════
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzhRaFrccvQ6_gaN4zRwCQBic4DHy0caEor6TcCh0crMGQCozQhslJ15f4EGDUjVj6fBw/exec";
+
+const SHIFTS=[
+  {id:"open",label:"오픈보조",time:"09:00-17:00",color:"#FADBD8",text:"#B03A2E",emoji:"🌅"},
+  {id:"lunch",label:"런치",time:"11:00-17:00",color:"#F5B7B1",text:"#922B21",emoji:"☀️"},
+  {id:"full",label:"풀",time:"11:00-23:00",color:"#E2EFDA",text:"#375623",emoji:"📋"},
+  {id:"dinner",label:"디너",time:"16:00-23:00",color:"#D4E6F1",text:"#21618C",emoji:"🌆"},
+  {id:"evening",label:"저녁",time:"18:00-23:00",color:"#AED6F1",text:"#1A5276",emoji:"🌙"},
+  {id:"x",label:"불가",time:"x",color:"#E0E0E0",text:"#999",emoji:"✕"},
+];
+const STAFF=["송다연","강경호","박수민","임태섭","왕한선","손웅","오서진","장성균","정유경","김태희","한소윤","강연성","송민채","이태인","함소영","이민서","박새연"];
+const DAYS=["월","화","수","목","금","토","일"];
+const HOLIDAYS={"2025-01-01":1,"2025-01-28":1,"2025-01-29":1,"2025-01-30":1,"2025-03-01":1,"2025-05-05":1,"2025-05-06":1,"2025-06-06":1,"2025-08-15":1,"2025-10-03":1,"2025-10-05":1,"2025-10-06":1,"2025-10-07":1,"2025-10-08":1,"2025-10-09":1,"2025-12-25":1,"2026-01-01":1,"2026-02-16":1,"2026-02-17":1,"2026-02-18":1,"2026-03-01":1,"2026-03-02":1,"2026-05-05":1,"2026-05-24":1,"2026-05-25":1,"2026-06-06":1,"2026-08-15":1,"2026-08-17":1,"2026-09-24":1,"2026-09-25":1,"2026-09-26":1,"2026-10-03":1,"2026-10-05":1,"2026-10-09":1,"2026-12-25":1,"2027-01-01":1,"2027-02-05":1,"2027-02-06":1,"2027-02-07":1,"2027-02-08":1,"2027-03-01":1,"2027-05-05":1,"2027-05-13":1,"2027-06-06":1,"2027-06-07":1,"2027-08-15":1,"2027-08-16":1,"2027-09-14":1,"2027-09-15":1,"2027-09-16":1,"2027-10-03":1,"2027-10-04":1,"2027-10-09":1,"2027-10-11":1,"2027-12-25":1};
+
+let state={step:0,name:"",monday:getNextMonday(),schedule:{},memo:"",copied:false,saving:false,saved:false,saveError:false};
+
+function getNextMonday(){const d=new Date(),day=d.getDay();d.setDate(d.getDate()+(day===0?1:8-day));d.setHours(0,0,0,0);return d}
+function getMonday(d){const date=new Date(d),day=date.getDay();date.setDate(date.getDate()-day+(day===0?-6:1));date.setHours(0,0,0,0);return date}
+function toISO(d){return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
+function fmt(d){return`${d.getMonth()+1}/${d.getDate()}`}
+function getWeekDays(){const days=[];for(let i=0;i<7;i++){const d=new Date(state.monday);d.setDate(d.getDate()+i);const iso=toISO(d),dow=d.getDay();days.push({date:d,iso,dow,name:DAYS[i],fmt:fmt(d),holiday:!!HOLIDAYS[iso],sat:dow===6,sun:dow===0})}return days}
+function weekLabel(){const sun=new Date(state.monday);sun.setDate(sun.getDate()+6);return`${fmt(state.monday)} ~ ${fmt(sun)}`}
+
+function fmtSel(sel){
+  if(!sel||sel.length===0)return"미선택";
+  if(sel.includes("x"))return"✕ 불가";
+  return sel.map(id=>{const s=SHIFTS.find(x=>x.id===id);return s?`${s.label}(${s.time})`:id}).join(", ");
+}
+
+// ── 구글 시트 전송 ──
+function sendToSheet(){
+  state.saving=true;state.saveError=false;render();
+  const days=getWeekDays();
+  const payload={name:state.name,week:weekLabel(),
+    mon:fmtSel(state.schedule[days[0].iso]),tue:fmtSel(state.schedule[days[1].iso]),
+    wed:fmtSel(state.schedule[days[2].iso]),thu:fmtSel(state.schedule[days[3].iso]),
+    fri:fmtSel(state.schedule[days[4].iso]),sat:fmtSel(state.schedule[days[5].iso]),
+    sun:fmtSel(state.schedule[days[6].iso]),memo:state.memo.trim()};
+
+  fetch(GOOGLE_SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)})
+  .then(()=>{state.saving=false;state.saved=true;state.step=2;render()})
+  .catch(()=>{state.saving=false;state.saveError=true;state.step=2;render()});
+}
+
+function render(){
+  const app=document.getElementById("app");
+  if(state.saving){app.innerHTML=renderSaving();return}
+  if(state.step===0)app.innerHTML=renderStep0();
+  else if(state.step===1)app.innerHTML=renderStep1();
+  else app.innerHTML=renderStep2();
+  bindEvents();
+}
+
+function renderSaving(){
+  return`<div class="overlay"><div class="overlay-box"><div class="spinner"></div><div style="font-size:15px;font-weight:700;margin-bottom:4px">구글 시트에 저장 중...</div><div style="font-size:12px;color:#777">잠시만 기다려주세요</div></div></div>`;
+}
+
+function renderStep0(){
+  const names=STAFF.map(n=>`<button class="name-btn${state.name===n?" active":""}" data-name="${n}">${n}</button>`).join("");
+  return`<div class="page"><div class="header"><div class="header-brand">THE MALT HOUSE · SONG-DO</div><div class="header-title">파트타이머 신청서</div><div class="header-sub">${weekLabel()} 스케줄</div></div><div class="card"><div class="card-label">👤 이름을 선택하세요</div><div class="name-grid">${names}</div></div><div class="card"><div class="card-label" style="color:#777;font-size:11px">📅 기준 주 (월요일 날짜)</div><input type="date" class="date-input" id="dateInput" value="${toISO(state.monday)}"></div><button class="btn-primary" id="nextBtn" ${state.name?"":"disabled"}>다음 →</button></div>`;
+}
+
+function renderStep1(){
+  const days=getWeekDays();
+  const legend=SHIFTS.map(s=>`<span class="legend-chip" style="background:${s.color};color:${s.text}">${s.emoji} ${s.label}</span>`).join("");
+  const dayCards=days.map(day=>{
+    const sel=state.schedule[day.iso]||[],cls=day.holiday?"holiday":day.sun?"sun":day.sat?"sat":"";
+    const cnt=sel.length>0&&!sel.includes("x")?`<span class="day-count">${sel.length}개 선택</span>`:"";
+    const hb=day.holiday?`<span class="day-badge">공휴일</span>`:"";
+    const btns=SHIFTS.map(s=>{
+      const a=sel.includes(s.id),dis=s.id!=="x"&&sel.includes("x");
+      const st=a?`border-color:${s.text};background:${s.color};color:${s.text}`:"";
+      return`<button class="shift-btn${a?" active":""}${dis?" disabled":""}" data-day="${day.iso}" data-shift="${s.id}" style="${st}"><div class="emoji">${s.emoji}</div><div>${s.label}</div><div class="time">${s.time}</div></button>`;
+    }).join("");
+    return`<div class="day-card ${cls}"><div class="day-header"><div style="display:flex;align-items:center"><span class="day-name ${cls}">${day.name}</span><span class="day-date">${day.fmt}</span>${hb}</div>${cnt}</div><div class="shift-grid">${btns}</div></div>`;
+  }).join("");
+  const hasAny=Object.values(state.schedule).some(a=>a&&a.length>0);
+  return`<div class="page"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px"><button class="back-btn" id="backBtn">← 뒤로</button><div style="text-align:center"><div style="font-size:9px;letter-spacing:2px;color:#C8A96E;font-weight:700">MALT HOUSE</div><div style="font-size:13px;font-weight:700">${state.name}님의 신청서</div></div><div style="font-size:11px;color:#555;width:60px;text-align:right">${weekLabel()}</div></div><div class="legend">${legend}</div>${dayCards}<div class="card"><div class="card-label">💬 특이사항 / 메모</div><textarea class="memo-input" id="memoInput" placeholder="예) 수요일은 17시 이후부터 가능합니다">${state.memo}</textarea></div><button class="btn-primary" id="submitBtn" ${hasAny?"":"disabled"}>제출하기 ✓</button><div style="text-align:center;margin-top:8px;font-size:10px;color:#555">📊 제출 시 구글 스프레드시트에 자동 저장됩니다</div></div>`;
+}
+
+function renderStep2(){
+  const days=getWeekDays();
+  const rows=days.map(day=>{
+    const sel=state.schedule[day.iso]||[],nc=(day.sun||day.holiday)?"#DC2626":day.sat?"#3B82F6":"#fff";
+    let chips;
+    if(sel.length===0)chips=`<span style="font-size:11px;color:#444">미선택</span>`;
+    else if(sel.includes("x"))chips=`<span class="result-chip" style="background:#E0E0E0;color:#999">✕ 불가</span>`;
+    else chips=sel.map(id=>{const s=SHIFTS.find(x=>x.id===id);return s?`<span class="result-chip" style="background:${s.color};color:${s.text}">${s.emoji} ${s.label}</span>`:""}).join("");
+    return`<div class="result-row"><div style="display:flex;align-items:center;gap:8px;min-width:70px"><span style="font-size:14px;font-weight:900;color:${nc}">${day.name}</span><span style="font-size:12px;color:#666">${day.fmt}</span></div><div class="result-chips">${chips}</div></div>`;
+  }).join("");
+  const memoH=state.memo.trim()?`<div class="result-memo">💬 ${state.memo.trim()}</div>`:"";
+  const preview=genText();
+  const badge=state.saved?`<div class="sheet-badge" style="background:rgba(22,163,74,.15);color:#16A34A">✓ 구글 시트에 자동 저장 완료</div>`:state.saveError?`<div class="sheet-badge" style="background:rgba(220,38,38,.15);color:#DC2626">⚠ 시트 저장 실패 — 텍스트를 복사해서 전달해주세요</div>`:"";
+  return`<div class="page"><div style="text-align:center;padding:28px 0 20px"><div class="result-icon">✅</div><div style="font-size:20px;font-weight:900;margin-bottom:4px">제출 완료!</div><div style="font-size:13px;color:#777;margin-bottom:12px">${state.name}님의 ${weekLabel()} 신청서</div>${badge}</div><div class="card"><div class="card-label">📋 신청 요약</div>${rows}${memoH}</div><button class="btn-copy${state.copied?" copied":""}" id="copyBtn">${state.copied?"✓ 복사 완료! 카톡에 붙여넣기 하세요":"📋 텍스트 복사하기"}</button><div class="preview-box"><div class="preview-label">복사될 내용 미리보기</div><div class="preview-text">${preview.replace(/\n/g,"<br>")}</div></div><button class="btn-reset" id="resetBtn">🔄 처음부터 다시 작성</button></div>`;
+}
+
+function genText(){
+  const days=getWeekDays();
+  let l=["━━━━━━━━━━━━━━━━","📋 파트타이머 신청서","━━━━━━━━━━━━━━━━",`👤 ${state.name}`,`📅 ${weekLabel()}`,""];
+  days.forEach(d=>{const sel=state.schedule[d.iso]||[],lb=`${d.fmt}(${d.name})`;
+    if(sel.length===0)l.push(`${lb}: 미선택`);
+    else if(sel.includes("x"))l.push(`${lb}: ✕ 불가`);
+    else{const t=sel.map(id=>{const s=SHIFTS.find(x=>x.id===id);return s?`${s.label}(${s.time})`:id}).join(", ");l.push(`${lb}: ${t}`);}
+  });
+  if(state.memo.trim()){l.push("");l.push(`💬 메모: ${state.memo.trim()}`);}
+  l.push("");l.push("━━━━━━━━━━━━━━━━");return l.join("\n");
+}
+
+function bindEvents(){
+  document.querySelectorAll("[data-name]").forEach(b=>b.addEventListener("click",()=>{state.name=b.dataset.name;render()}));
+  const di=document.getElementById("dateInput");
+  if(di)di.addEventListener("change",e=>{const d=new Date(e.target.value+"T00:00:00");if(!isNaN(d)){state.monday=getMonday(d);render()}});
+  const nb=document.getElementById("nextBtn");if(nb)nb.addEventListener("click",()=>{state.step=1;render()});
+  const bb=document.getElementById("backBtn");if(bb)bb.addEventListener("click",()=>{state.step=0;render()});
+  document.querySelectorAll("[data-shift]").forEach(b=>b.addEventListener("click",()=>{
+    if(b.classList.contains("disabled"))return;
+    const day=b.dataset.day,shift=b.dataset.shift,cur=state.schedule[day]||[];
+    if(shift==="x"){state.schedule[day]=cur.includes("x")?[]:["x"]}
+    else{let next=cur.filter(s=>s!=="x");next=next.includes(shift)?next.filter(s=>s!==shift):[...next,shift];state.schedule[day]=next}
+    render();
+  }));
+  const mi=document.getElementById("memoInput");if(mi)mi.addEventListener("input",e=>{state.memo=e.target.value});
+  const sb=document.getElementById("submitBtn");if(sb)sb.addEventListener("click",()=>{sendToSheet()});
+  const cb=document.getElementById("copyBtn");
+  if(cb)cb.addEventListener("click",()=>{
+    const text=genText();
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>{state.copied=true;render();setTimeout(()=>{state.copied=false;render()},2500)})}
+    else{const ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.focus();ta.select();document.execCommand("copy");document.body.removeChild(ta);state.copied=true;render();setTimeout(()=>{state.copied=false;render()},2500)}
+  });
+  const rb=document.getElementById("resetBtn");
+  if(rb)rb.addEventListener("click",()=>{state={step:0,name:"",monday:state.monday,schedule:{},memo:"",copied:false,saving:false,saved:false,saveError:false};render()});
+}
+render();
+</script>
+</body>
+</html>
